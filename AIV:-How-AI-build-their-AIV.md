@@ -9,7 +9,7 @@ Every day, one of the 50 day ticks is dedicated to an AI player think about whet
 ## AI building plan
 Imagine what is written here as a function. When I mean "nothing is done", I mean, the function returns.
 
-First it checks if a delay is being applied. Every day (50 ticks), the delay counter is increased by 1 and it is done. As soon as it reached `AIC_ResourceBuildDelay`, it thinks further about what to build.
+First it checks if a delay is being applied. If a building was destroyed, a counter is set to 1. Every day (50 ticks), the delay counter is increased by 1 and the function returns, so nothing further is done. As soon as it reached `AIC:ResourceRebuildDelay`, it thinks further about what to build (and will not get delayed again until another building is destroyed).
 
 Then, it considers gold. If gold is over 16000, it considers itself rich. If over 5000, medium-rich, else, it is poor. If poor, it increments a counter and doesn't do anything that day, until it reaches AIC_BuildInterval, which means it has been poor for that many days, then it will build despite being poor.
 

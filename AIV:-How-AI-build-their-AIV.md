@@ -12,7 +12,7 @@ Then, it considers which resource type to focus on (wood, food, stone, iron, oil
 
 Then it continues. It considers the AIV pause value. If the pause step is lower than the current step it is aiming to build (until this step, sort of like a build step goal, e.g. if 100 it desires to build the first 100 steps of its AIV), the pause value is applied and nothing is build this day. Every day it reaches this bit of code, the pause value is decremented until 0.
 
-While the pause lasts (> 0), it doesn't increment its step goal, halting the AIV progression (it does build buildings that still have to be build until this goal). Note that if there is no pause value (==0), the step goal is increment by 2 if rich so it is building its aiv faster if it considers itself rich. 
+While the pause lasts (> 0), it doesn't increment its step goal, halting the AIV progression (it does build buildings that still have to be build until this goal). Furthermore, it only builds houses. Note that if there is no pause value (==0), the step goal is increment by 2 if rich so it is building its aiv faster if it considers itself rich. 
 
 Then it considers whether to destroy houses, if it does destroy, it considers itself done for today.
 

@@ -1,12 +1,17 @@
+
+## Game ticks (First things first)
 Every 50 game ticks is a day, every 200 ticks is a week (4 days), every 4 weeks is a month, every 12 months is a year.
 
-The 200 ticks that constitute a week is a load balancing feature, such that every tick something else is (re)computed. e.g. every week ale rate is recomputed.
+The 200 ticks that constitute a week is a load balancing feature, such that every tick something else is (re)computed. e.g. every week at a specific tick in that week ale rate is recomputed, or crowding, etc.
 
-Every day, one of the 50 day ticks is dedicated to an AI player updating whether it should build something. To be specific tick 1-8 for player 1 - 8. So every day, an AI player thinks about placing buildings (or destroying them). 
+Every day, one of the 50 day ticks is dedicated to an AI player think about whether it should build something. To be specific tick 1-8 of a day are for player 1 - 8. So every day, an AI player thinks about placing buildings (or destroying e.g. houses).
 
-First it checks if a delay is being applied. Every day (50 ticks), the delay counter is increased by 1 and nothing is done (return). As soon as it reached AIC_ResourceBuildDelay, it thinks further about what to build.
+## AI building plan
+Imagine what is written here as a function. When I mean "nothing is done", I mean, the function returns.
 
-Then, it considers gold. If gold is over 16000, it considers itself rich. If over 5000, medium-rich, else, it is poor. If poor, it increments a counter and doesn't do anything today, until it reaches AIC_BuildInterval, which means it has been poor for that many days, then it will build despite being poor.
+First it checks if a delay is being applied. Every day (50 ticks), the delay counter is increased by 1 and it is done. As soon as it reached `AIC_ResourceBuildDelay`, it thinks further about what to build.
+
+Then, it considers gold. If gold is over 16000, it considers itself rich. If over 5000, medium-rich, else, it is poor. If poor, it increments a counter and doesn't do anything that day, until it reaches AIC_BuildInterval, which means it has been poor for that many days, then it will build despite being poor.
 
 Then, it considers which resource type to focus on (wood, food, stone, iron, oil) and builds those buildings if it considers it necessary.
 
